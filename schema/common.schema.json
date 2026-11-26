@@ -855,7 +855,7 @@
     },
     "decision": {
       "type": "object",
-      "description": "Expected fields of a Decision. Only the fields present are checked. usage is checked as usage.input_tokens and usage.output_tokens. null for latency_ms or a token count means the language's empty value, never 0. raw is the parsed body. Suite 1.7: usage.video_frames and usage.video_seconds (null when the body has none), and warnings (a list of strings, [] when the body has none). Suite 1.11: usage.booster_tokens and usage.boosters (null when the body has none), and evidence (null when the body has none): by booster name in the request's order, compared whole and in that order, each entry's results as readings. Suite 1.11 adds fallback: null on an ordinary answer, {served_model, requested_model} from x-decisionnode-fallback and x-decisionnode-requested-model on a fallback answer, compared whole. Suite 1.11: model (and fallback's served_model and requested_model) may be {\"$pattern\": regex}.",
+      "description": "Expected fields of a Decision. Only the fields present are checked. usage is checked as usage.input_tokens and usage.output_tokens. null for latency_ms or a token count means the language's empty value, never 0. raw is the parsed body. Suite 1.7: usage.video_frames and usage.video_seconds (null when the body has none), and warnings (a list of strings, [] when the body has none). Suite 1.11: usage.booster_tokens and usage.boosters (null when the body has none), and evidence (null when the body has none): by booster name in the request's order, compared whole and in that order, each entry's results as readings. Suite 1.11 adds fallback: null on an ordinary answer, {served_model, requested_model} from x-decisionnode-fallback and x-decisionnode-requested-model on a fallback answer, compared whole. Suite 1.11: model (and fallback's served_model and requested_model) may be {\"$pattern\": regex}. Suite 1.28: usage.image_tokens and usage.video_tokens, from the x-decisionnode-image-tokens and x-decisionnode-video-tokens headers (null when the header is absent or not a whole number from 0 to 2^31 - 1 after trimming spaces).",
       "properties": {
         "model": {
           "$ref": "#/$defs/string_or_pattern"
@@ -876,6 +876,18 @@
           "type": "object",
           "properties": {
             "input_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "image_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "video_tokens": {
               "type": [
                 "integer",
                 "null"

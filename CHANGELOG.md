@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.28 (for SDK specification 1.5)
+
+The image and video shares of a decision's input tokens, so callers can bill or budget vision tokens at their own price. `SPEC_VERSION` is `"1.5"`.
+
+- Decisions: `usage.image_tokens` and `usage.video_tokens`, read from the `x-decisionnode-image-tokens` and `x-decisionnode-video-tokens` response headers on every call that returns a decision: the share of `usage.input_tokens` that came from images and from videos, as sent. Each is empty when its header is absent (the server sends it only when the share is above 0), empty, or not a whole number from 0 to 2^31 - 1 after trimming spaces; such a header never fails the decision and is never read as 0. Neither is added to or taken from another count, and neither is priced. The body and `raw` are unchanged.
+- Cases: for each header, present, absent, empty, negative, not a number, above 2^31 - 1 and spaces around a number; and a request with images and a video whose answer carries both.
+- Changed: `spec-version` is `"1.5"`.
+- Case format: a decision's `usage` expectation takes `image_tokens` and `video_tokens`.
+
+Cases: 1007 in all (requests 169, responses 157, errors 170, behaviour 509, constants 2): 15 new (15 responses), 1 changed.
+
 ## 1.27 (for SDK specification 1.4)
 
 The fixtures keep their bytes on every checkout. `SPEC_VERSION` stays `"1.4"`.

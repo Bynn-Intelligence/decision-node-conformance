@@ -6,5 +6,5 @@
     "go": "SpecVersion",
     "dotnet": "SpecVersion"
   },
-  "equals": "1.4"
+  "equals": "1.5"
 }

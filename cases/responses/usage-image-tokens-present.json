@@ -1,0 +1,57 @@
+{
+  "id": "usage-image-tokens-present",
+  "description": "x-decisionnode-image-tokens carries the share of input_tokens that came from images: usage.image_tokens is that number, as sent, beside input_tokens and never added to or taken from it; usage.video_tokens stays empty without its header.",
+  "call": {
+    "method": "decide",
+    "args": {
+      "state": "",
+      "images": [
+        {
+          "$image": {
+            "id": "belt",
+            "url": "https://files.example.com/belt/0042.jpg"
+          }
+        }
+      ],
+      "questions": {
+        "q": {
+          "$truth": {
+            "instructions": "Is any package on the belt damaged?"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "req_case_0001",
+      "x-decisionnode-model": "decisionnode-moe-0.9.0-rc1",
+      "x-decisionnode-image-tokens": "1024"
+    },
+    "body_text": "{\"model\": \"decisionnode-moe-0.9.0-rc1\", \"answers\": {\"q\": {\"type\": \"truth\", \"truth\": 0.5}}, \"usage\": {\"input_tokens\": 1400, \"output_tokens\": 0}}"
+  },
+  "expect": {
+    "decision": {
+      "usage": {
+        "input_tokens": 1400,
+        "image_tokens": 1024,
+        "video_tokens": null
+      },
+      "raw": {
+        "model": "decisionnode-moe-0.9.0-rc1",
+        "answers": {
+          "q": {
+            "type": "truth",
+            "truth": 0.5
+          }
+        },
+        "usage": {
+          "input_tokens": 1400,
+          "output_tokens": 0
+        }
+      }
+    }
+  }
+}

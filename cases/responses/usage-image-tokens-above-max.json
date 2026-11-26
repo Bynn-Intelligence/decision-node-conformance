@@ -1,0 +1,57 @@
+{
+  "id": "usage-image-tokens-above-max",
+  "description": "A x-decisionnode-image-tokens above 2^31 - 1 (2147483648) reads as empty: usage.image_tokens is empty and the decision does not fail.",
+  "call": {
+    "method": "decide",
+    "args": {
+      "state": "",
+      "images": [
+        {
+          "$image": {
+            "id": "belt",
+            "url": "https://files.example.com/belt/0042.jpg"
+          }
+        }
+      ],
+      "questions": {
+        "q": {
+          "$truth": {
+            "instructions": "Is any package on the belt damaged?"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "req_case_0001",
+      "x-decisionnode-model": "decisionnode-moe-0.9.0-rc1",
+      "x-decisionnode-image-tokens": "2147483648"
+    },
+    "body_text": "{\"model\": \"decisionnode-moe-0.9.0-rc1\", \"answers\": {\"q\": {\"type\": \"truth\", \"truth\": 0.5}}, \"usage\": {\"input_tokens\": 1400, \"output_tokens\": 0}}"
+  },
+  "expect": {
+    "decision": {
+      "usage": {
+        "input_tokens": 1400,
+        "image_tokens": null,
+        "video_tokens": null
+      },
+      "raw": {
+        "model": "decisionnode-moe-0.9.0-rc1",
+        "answers": {
+          "q": {
+            "type": "truth",
+            "truth": 0.5
+          }
+        },
+        "usage": {
+          "input_tokens": 1400,
+          "output_tokens": 0
+        }
+      }
+    }
+  }
+}

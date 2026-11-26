@@ -222,6 +222,8 @@ def norm_decision(d) -> dict:
         "latency_ms": d.latency_ms,
         "usage": {
             "input_tokens": d.input_tokens,
+            "image_tokens": d.image_tokens,
+            "video_tokens": d.video_tokens,
             "output_tokens": d.output_tokens,
             "video_frames": d.video_frames,
             "video_seconds": d.video_seconds,

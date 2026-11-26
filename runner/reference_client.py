@@ -373,6 +373,22 @@ def parse_answer(raw) -> Answer:
     return UnknownAnswer(raw)
 
 
+TOKEN_HEADER_MAX = 2**31 - 1
+
+
+def token_header(value):
+    """Spec 1.5: a token count from a header, a whole number from 0 to 2^31 - 1 after
+    trimming spaces; anything else (absent, empty, a sign, a fraction, too large) is
+    empty, never an error and never 0."""
+    if value is None:
+        return None
+    digits = value.strip(" \t")
+    if not digits or not digits.isascii() or not digits.isdigit():
+        return None
+    n = int(digits)
+    return n if n <= TOKEN_HEADER_MAX else None
+
+
 class Decision:
     def __init__(self, body: dict, headers: dict):
         self.raw = body
@@ -380,6 +396,10 @@ class Decision:
         self.answers = {k: parse_answer(v) for k, v in (body.get("answers") or {}).items()}
         usage = body.get("usage") or {}
         self.input_tokens = usage.get("input_tokens")
+        # Spec 1.5: the image and video shares of input_tokens, from their headers, as
+        # sent; never added to or taken from another count, never priced.
+        self.image_tokens = token_header(headers.get("x-decisionnode-image-tokens"))
+        self.video_tokens = token_header(headers.get("x-decisionnode-video-tokens"))
         self.output_tokens = usage.get("output_tokens")
         # Spec 1.2: only a request with videos carries these; empty when absent, never 0.
         self.video_frames = usage.get("video_frames")
@@ -3849,3 +3869,11 @@ def _list_items(self, collection_id, offset=None, limit=None, reference=None, re
 
 
 Collections.list_items = _list_items
+
+
+# =========================================================================== spec 1.5
+#
+# The image and video shares of a decision's input tokens, read from the
+# x-decisionnode-image-tokens and x-decisionnode-video-tokens headers (Decision above).
+
+SPEC_VERSION = "1.5"  # noqa: F811 - spec 1.5 adds usage.image_tokens and usage.video_tokens
